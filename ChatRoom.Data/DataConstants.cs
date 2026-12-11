@@ -1,6 +1,6 @@
-﻿namespace ChatRoom.Data
+namespace ChatRoom.Data
 {
-    public class DataConstants
+    public static class DataConstants
     {
         public const int MaxRoomName = 30;
         public const int MinRoomName = 4;

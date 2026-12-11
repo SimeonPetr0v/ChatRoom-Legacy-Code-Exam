@@ -1,0 +1,8 @@
+@model UserFormModel
+@{
+	this.ViewData["Title"] = "Remove User from Chat";
+	this.ViewData["Type"] = "remove";
+	this.ViewData["FormAction"] = "RemoveUser";
+}
+
+@await this.Html.PartialAsync("_UserFormPartial", this.Model)

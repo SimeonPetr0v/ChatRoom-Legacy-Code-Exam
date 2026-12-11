@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ChatRoom.Data
 {
@@ -8,27 +6,20 @@ namespace ChatRoom.Data
 
     public class ChatRoom
     {
-        public ChatRoom()
-        {
-            this.Members = new HashSet<ChatRoomUser>();
-            this.Messages = new HashSet<Message>();
-        }
-
         [Key]
-        public int Id { get; init; }
+        public int Id { get; set; }
 
         [Required]
         [MaxLength(MaxRoomName)]
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
 
         [Required]
-        [ForeignKey(nameof(Owner))]
-        public string OwnerId { get; set; }
+        public string OwnerId { get; set; } = null!;
 
-        public ChatUser Owner { get; init; }
+        public ChatUser Owner { get; set; } = null!;
 
-        public ICollection<ChatRoomUser> Members { get; set; }
+        public ICollection<ChatRoomUser> Members { get; set; } = new HashSet<ChatRoomUser>();
 
-        public ICollection<Message> Messages { get; set; }
+        public ICollection<Message> Messages { get; set; } = new HashSet<Message>();
     }
 }

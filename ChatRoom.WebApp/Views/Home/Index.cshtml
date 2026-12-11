@@ -25,9 +25,9 @@
 	<div class="home-page-icons">
 		@foreach (ChatRoomModel chatRoom in this.Model.ChatRooms)
 		{
-			<div class="newIcon" asp-area="" asp-controller="ChatRoom" asp-action="Details" asp-route-id="@chatRoom.Id">
+			<div class="newIcon">
 				<span class="icon">🗫</span>
-				@if (chatRoom.Owner == this.User.Identity.Name)
+				@if (chatRoom.OwnerId == this.User.Id())
 				{
 					<div>
 						<span>Chatroom: <b>@chatRoom.Name</b></span>

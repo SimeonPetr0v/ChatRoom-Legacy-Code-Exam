@@ -1,25 +1,21 @@
-﻿@model ChatRoomModel
+@model ChatRoomModel
 @{
     this.ViewData["Title"] = "Delete Chat Room";
 }
 
-<link href="~/css/style.css" rel="stylesheet" type="text/css" />
-
-<h2 class="text-center">@this.ViewBag.Title</h2>
+<h2 class="text-center">@this.ViewData["Title"]</h2>
 <hr />
 
-<form asp-action="Delete" asp-controller="ChatRoom">
+<form asp-action="Delete" asp-controller="ChatRoom" asp-route-id="@this.Model.Id" method="post">
     <table class="tasks-entry form">
-	    <tr>
+        <tr>
             <th>
                 <label asp-for="Name" class="control-label"></label>
             </th>
             <td>
-                <input asp-for="Name" class="form-control" disabled="disabled"></input>
+                <input asp-for="Name" class="form-control" disabled="disabled" />
             </td>
         </tr>
     </table>
     <input type="submit" value="Delete" class="btn btn-primary" />
 </form>
-
-

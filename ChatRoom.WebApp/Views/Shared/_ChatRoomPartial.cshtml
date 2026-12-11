@@ -14,7 +14,7 @@
                 <td>
                     <a asp-controller="ChatRoom" asp-action="Details" asp-route-id="@chatRoom.Id" class="btn btn-secondary mb-2">View</a>
                     <span></span>
-                    @if (this.User.Identity.Name == chatRoom.Owner)
+                    @if (this.User.Id() == chatRoom.OwnerId)
                     {
                         <a asp-controller="ChatRoom" asp-action="Edit" asp-route-id="@chatRoom.Id" class="btn btn-secondary mb-2">Edit</a>
                         <span></span>
