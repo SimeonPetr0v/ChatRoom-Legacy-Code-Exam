@@ -1,6 +1,6 @@
 # ChatRoom Legacy Code Exam
 
-**Student:** Simeon Petrov · **Class:** _<your class>_
+**Student:** Simeon Petrov · **Class:** 12V
 
 A refactored version of the SoftUni ChatRoom exam skeleton. It provides
 registration, login, chat rooms, messages and room-membership management.
